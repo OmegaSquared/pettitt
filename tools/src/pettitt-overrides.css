@@ -33,6 +33,24 @@ body.tool-page.dark-mode {
 body.tool-page #tool-root :is(h1, h2, h3, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6) {
     font-weight: 400 !important;
 }
+/* Responsive wrapping on the tool pages too: balanced headings, no stranded single words. */
+body.tool-page #tool-root :is(h1, h2, h3, h4, h5, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6, .nav-label) { text-wrap: balance; }
+body.tool-page #tool-root :is(p, li) { text-wrap: pretty; }
+/* Headings with a forced line break: balance would size both parts to one width and can strand a word; pretty keeps each part tidy. */
+body.tool-page #tool-root :is(h1, h2, h3, h4, h5, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6):has(br) { text-wrap: pretty; }
+/* Clock page: content grouped into clearly separated sections, alternating panel bands with the page background. */
+body.tool-page .pw-section { padding-top: clamp(3.5rem, 7vw, 6rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+body.tool-page .pw-band {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+    background: #13263F;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+/* One divider per heading on the Clock page: the short rule under the heading, not a second full-width underline. */
+body.tool-page .asset-management-page h2 { border-bottom: 0; padding-bottom: 0; margin-top: 0; }
+/* Bootstrap row gutters can poke a few pixels past the screen edge on phones; never let the page scroll sideways. */
+body.tool-page #tool-root { overflow-x: clip; }
 /* Buttons in the tools use the site's button type (Raleway), like the rest of the site. */
 body.tool-page #tool-root .btn { font-family: 'Raleway', 'Segoe UI', Helvetica, Arial, sans-serif; }
 

@@ -168,9 +168,9 @@ def layout(page, title, description, body, active, extra_head="", body_class="")
 </html>
 """
 
-def page_hero(eyebrow, title, lead="", extra=""):
+def page_hero(eyebrow, title, lead="", extra="", cls=""):
     return f"""
-<section class="page-hero bg-deep on-dark">
+<section class="page-hero bg-deep on-dark{' ' + cls if cls else ''}">
   <div class="container">
     <div class="eyebrow">{eyebrow}</div>
     <h1>{title}</h1>
@@ -182,8 +182,9 @@ def page_hero(eyebrow, title, lead="", extra=""):
 def cta_band(title="Let&rsquo;s Talk About What You&rsquo;re Building.",
              text=("Whether you&rsquo;re building wealth, preparing for retirement, navigating a business transition, or thinking about your family&rsquo;s future, the first step is getting to know your situation.",
                    "Let&rsquo;s talk about where you are, where you want to go, and whether PETTITT WEALTH is the right fit for you."),
-             button="Start a Conversation"):
+             button="Start a Conversation", note=""):
     paras = "".join(f'<p class="lead narrow">{t}</p>' for t in ((text,) if isinstance(text, str) else text))
+    note_html = f'\n    <p class="small muted cta-note">{note}</p>' if note else ''
     return f"""
 <section class="cta-band">
   <div class="container">
@@ -195,7 +196,7 @@ def cta_band(title="Let&rsquo;s Talk About What You&rsquo;re Building.",
         <a class="btn btn-gold" href="contact.html">{button}</a>
         <a class="btn btn-outline" href="tel:{SITE['phone_tel']}">Call {SITE['phone']}</a>
       </div>
-    </div>
+    </div>{note_html}
   </div>
 </section>"""
 
@@ -231,7 +232,7 @@ def home():
   </video>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <div class="eyebrow">Financial Planning &amp; Wealth Management in Mesa and Gilbert, Arizona</div>
+      <div class="eyebrow">Financial Planning &amp; Wealth Management in Mesa and <span class="nowrap">Gilbert, Arizona</span></div>
       <h1>Go Beyond the Portfolio. Build Around <em>Your Life.</em></h1>
       <p class="lead">Your financial life is about more than investments. It includes your business, your family, your retirement, your goals, and the legacy you want to create.</p>
       <p>At PETTITT WEALTH, we work with entrepreneurs, business leaders, high-net-worth individuals, and people navigating important life transitions. Through personalized financial planning, investment management, and a thoughtful, data-driven approach, we help clients work through financial decisions with a clearer understanding of their options.</p>
@@ -273,7 +274,7 @@ def home():
       <div class="widget-frame reveal"><div data-widget="clock" data-theme="dark"></div></div>
       <div class="reveal">
         <div class="eyebrow">Asset Management</div>
-        <h2>The <span class="gold">Clock</span> for active asset management.</h2>
+        <h2>The <span class="gold">Clock</span> for active <span class="nowrap">asset management.</span></h2>
         <div class="rule left"></div>
         <p class="lead">The engine of active management. We monitor historical business-cycle data to strive to align your allocation with current economic conditions &mdash; helping identify periods to pursue growth and periods to focus on preserving what you have.</p>
         <a class="btn btn-gold" href="clock.html">Explore the Clock</a>
@@ -284,7 +285,7 @@ def home():
       <div class="widget-frame reveal"><div data-widget="compass" data-theme="dark"></div></div>
       <div class="reveal">
         <div class="eyebrow">Financial Planning</div>
-        <h2>The <span class="gold">Compass</span> for true north.</h2>
+        <h2>The <span class="gold">Compass</span> for <span class="nowrap">true north.</span></h2>
         <div class="rule left"></div>
         <p class="lead">Your destination is fixed, but the route needs care. The Compass is the human element: retirement analysis, estate and tax strategy, protection and legacy. It keeps your long-term trajectory aligned with your values regardless of market noise.</p>
         <a class="btn btn-gold" href="compass.html">Open the Compass Simulator</a>
@@ -327,24 +328,30 @@ def home():
 </section>
 
 <section class="section">
-  <div class="container split">
-    <div class="reveal">
+  <div class="container">
+    <div class="fid-head reveal">
       <div class="eyebrow">The Fiduciary Standard</div>
       <h2>A Fiduciary Approach. A Personal Relationship.</h2>
       <div class="rule left"></div>
-      <p class="lead">Eric believes financial planning should be built on integrity, transparency, and a genuine understanding of each client&rsquo;s circumstances.</p>
-      <p>PETTITT WEALTH is intentional about the client relationships it takes on so Eric can dedicate meaningful time and attention to the people he serves.</p>
-      <p>That means asking questions, explaining recommendations, and taking the time to understand what matters to you.</p>
-      <p>You&rsquo;re not just an account number. You&rsquo;re a person with goals, responsibilities, and plans for the future.</p>
-      <a class="btn btn-outline" href="about.html#eric">Meet Eric</a>
     </div>
-    <div class="reveal">
-      <div class="card">
-        <div class="compliance">
-          <a href="{SITE['brokercheck']}" target="_blank" rel="noopener noreferrer"><img src="assets/img/finra_brokercheck.png" alt="FINRA BrokerCheck" width="180" height="67"></a>
-          <div class="crd">Verify on BrokerCheck<strong>Eric Pettitt, CPFA&reg;</strong></div>
+    <div class="split fid-split">
+      <div class="reveal">
+        <p class="lead">Eric believes financial planning should be built on integrity, transparency, and a genuine understanding of each client&rsquo;s circumstances.</p>
+        <p>PETTITT WEALTH is intentional about the client relationships it takes on so Eric can dedicate meaningful time and attention to the people he serves.</p>
+        <p>That means asking questions, explaining recommendations, and taking the time to understand what matters to you.</p>
+        <p>You&rsquo;re not just an account number. You&rsquo;re a person with goals, responsibilities, and plans for the future.</p>
+        <a class="btn btn-outline" href="about.html#eric">Meet Eric</a>
+      </div>
+      <div class="reveal">
+        <div class="card card-gold verify-card">
+          <div class="eyebrow">Verify on BrokerCheck</div>
+          <a class="verify-badge" href="{SITE['brokercheck']}" target="_blank" rel="noopener noreferrer"><img src="assets/img/finra_brokercheck.png" alt="FINRA BrokerCheck" width="180" height="67"></a>
+          <div class="verify-name">Eric Pettitt, CPFA&reg;</div>
+          <div class="verify-title">Founder &amp; Wealth Manager</div>
+          <p class="verify-text">Check the background of this investment professional on FINRA&rsquo;s BrokerCheck.</p>
+          <a class="btn btn-navy" href="{SITE['brokercheck']}" target="_blank" rel="noopener noreferrer">View on BrokerCheck</a>
+          <p class="small muted verify-reg">Registered Representative with Cambridge Investment Research, Inc., member FINRA/SIPC. Advisory services through Cambridge Investment Research Advisers, Inc.</p>
         </div>
-        <p class="small muted center" style="margin:1.4rem 0 0">Registered Representative with Cambridge Investment Research, Inc., member FINRA/SIPC. Advisory services through Cambridge Investment Research Advisers, Inc.</p>
       </div>
     </div>
   </div>
@@ -434,7 +441,7 @@ def approach():
         "Financial planning involves more than managing investments. It requires understanding your goals, evaluating your options, and considering how decisions in one area may affect another.",
         extra="""<p>At PETTITT WEALTH, Eric Pettitt combines personalized financial planning, investment management, scenario analysis, and a data-driven perspective to help clients work through complex financial decisions.</p>
     <p>The process begins with understanding your situation and what you want your wealth to accomplish.</p>
-    <div class="btn-group"><a class="btn btn-gold" href="contact.html">Start a Conversation</a></div>""") + f"""
+    <div class="btn-group"><a class="btn btn-gold" href="contact.html">Start a Conversation</a></div>""", cls="hero-desert") + f"""
 
 <section class="section">
   <div class="container">
@@ -459,7 +466,7 @@ def approach():
 <section class="section bg-white">
   <div class="container narrow reveal">
     <div class="eyebrow">The Compass &middot; Financial Planning</div>
-    <h2>A strategy based on now, then, and later.</h2>
+    <h2>A strategy based on <span class="nowrap">now, then, and later.</span></h2>
     <div class="rule left"></div>
     <p class="lead">There is no one-size-fits-all approach to investing. We build plans for accumulation and for distribution, so we can serve clients from all walks of life.</p>
     <p>The Compass is the human side of the work: understanding your circumstances, selecting and prioritizing goals, analyzing the path you are on, and developing coordinated recommendations across retirement income, taxes, estate architecture, protection and legacy. We partner with your accountant and estate attorney so every aspect of your financial legacy is covered — with today&rsquo;s portfolio management strategies and asset-protection structures that let you keep more of your money where it belongs: in your hands.</p>
@@ -474,7 +481,7 @@ def approach():
       <h2>Personal Wealth Management</h2>
       <div class="rule"></div>
     </div>
-    <div class="grid grid-center" style="margin-top:2.5rem">{service_cards(PERSONAL_SERVICES)}</div>
+    <div class="grid grid-34" style="margin-top:2.5rem">{service_cards(PERSONAL_SERVICES)}</div>
   </div>
 </section>
 
@@ -541,13 +548,8 @@ def approach():
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="container narrow">
-    <p class="small muted"><strong>Important:</strong> The business-cycle framework described here is for illustrative and educational purposes only. It relies on historical data, which is not a guarantee of future results, and should not be construed as a promise to predict market movements or time the market. Investing involves risk, including the possible loss of principal. No strategy assures success or protects against loss.</p>
-  </div>
-</section>
-
-{cta_band("Let&rsquo;s Discuss Your Financial Goals.", "Whether you&rsquo;re managing personal wealth, preparing for retirement, evaluating a business retirement plan, or considering how to manage business cash reserves, the first step is understanding your situation.")}
+{cta_band("Let&rsquo;s Discuss Your Financial Goals.", "Whether you&rsquo;re managing personal wealth, preparing for retirement, evaluating a business retirement plan, or considering how to manage business cash reserves, the first step is understanding your situation.",
+          note="<strong>Important:</strong> The business-cycle framework described here is for illustrative and educational purposes only. It relies on historical data, which is not a guarantee of future results, and should not be construed as a promise to predict market movements or time the market. Investing involves risk, including the possible loss of principal. No strategy assures success or protects against loss.")}
 """
 
 # ----------------------------------------------------------------- ABOUT

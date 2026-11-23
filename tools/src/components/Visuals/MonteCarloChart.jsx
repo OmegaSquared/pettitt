@@ -38,9 +38,9 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
 
     const colors = {
         mean: '#AEB3C4',
-        path: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.04)',
-        band1: isDark ? 'rgba(142, 148, 168, 0.15)' : 'rgba(142, 148, 168, 0.08)',
-        band2: isDark ? 'rgba(244, 195, 102, 0.1)' : 'rgba(244, 195, 102, 0.05)',
+        path: isDark ? 'rgba(174, 179, 196, 0.07)' : 'rgba(15, 31, 53, 0.06)',
+        band1: isDark ? 'rgba(142, 148, 168, 0.36)' : 'rgba(81, 90, 121, 0.18)',
+        band2: isDark ? 'rgba(81, 90, 121, 0.46)' : 'rgba(81, 90, 121, 0.08)',
         text: isDark ? '#f8f9fa' : '#0F1F35',
         muted: isDark ? '#AEB3C4' : '#8E94A8',
         border: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
@@ -141,7 +141,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
 
             const retirementIndex = yearsToRetirementDebounced;
             const retirementMetrics = [
-                { id: 'ret_mean', label: '50% PROBABILITY', value: meanPath[retirementIndex] || 0, isValue: true, color: '#A1A1AA' },
+                { id: 'ret_mean', label: '50% PROBABILITY', value: meanPath[retirementIndex] || 0, isValue: true, color: '#AEB3C4' },
                 { id: 'ret_68', label: '68% PROBABILITY', value: sdLower1[retirementIndex] || 0, isValue: true, color: '#FFFFFF' },
                 { id: 'ret_95', label: '95% PROBABILITY', value: sdLower2[retirementIndex] || 0, isValue: true, color: '#F4C366' }
             ];
@@ -149,7 +149,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
             const yearsToPivotLocal = Math.max(0, pivotAgeLocal - Number(dAge));
             const pivotIndex = Math.min(Math.floor(yearsToPivotLocal), yearsToRetirementDebounced);
             const pivotMetrics = (yearsToPivotLocal > 0 && yearsToPivotLocal < yearsToRetirementDebounced) ? [
-                { id: 'pivot_mean', label: '50% PROBABILITY', value: meanPath[pivotIndex] || 0, isValue: true, color: '#A1A1AA' },
+                { id: 'pivot_mean', label: '50% PROBABILITY', value: meanPath[pivotIndex] || 0, isValue: true, color: '#AEB3C4' },
                 { id: 'pivot_68', label: '68% PROBABILITY', value: sdLower1[pivotIndex] || 0, isValue: true, color: '#FFFFFF' },
                 { id: 'pivot_95', label: '95% PROBABILITY', value: sdLower2[pivotIndex] || 0, isValue: true, color: '#F4C366' }
             ] : [];
@@ -189,13 +189,13 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
     const draw = (ctx, width, height) => {
         if (!simData) return;
         const isMobileLocal = width < 768;
-        const padding = isMobileLocal ? 25 : 80;
+        const padding = isMobileLocal ? 44 : 80;
         const chartWidth = width - padding * 2;
         const chartHeight = height - (isMobileLocal ? 180 : 250);
 
         // Font scaling factors
         const fontScale = isMobileLocal ? Math.max(0.7, width / 450) : 1;
-        const labelFontSize = Math.round(10 * fontScale);
+        const labelFontSize = Math.round(11 * fontScale);
         const amountFontSize = Math.round(22 * fontScale);
 
         const allValues = simData.iterations.flat();
@@ -216,7 +216,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
 
             if (!doesNotApply) {
                 ctx.fillStyle = colors.muted;
-                ctx.font = isMobileLocal ? '8px font-monospace' : '10px font-monospace';
+                ctx.font = isMobileLocal ? '600 9px "Raleway"' : '600 11px "Raleway"';
                 ctx.textAlign = 'right';
                 ctx.fillText(`$${(maxVal * (i / 4) / 1000000).toFixed(1)}M`, padding - 5, y + 4);
             }
@@ -226,7 +226,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
         if (!doesNotApply) {
             const step = YEARS > 20 ? 10 : 5;
             ctx.textAlign = 'center';
-            ctx.font = 'bold 10px font-monospace';
+            ctx.font = '700 11px "Raleway"';
 
             for (let y = 0; y <= YEARS; y += step) {
                 const x = getX(y);
@@ -244,6 +244,12 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
             }
         }
 
+        // Keep bands and sample paths inside the plot area so outlier paths don't spill over the frame
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padding, getY(maxVal), chartWidth, getY(0) - getY(maxVal));
+        ctx.clip();
+
         // --- SD Bands ---
         const drawBand = (upper, lower, color) => {
             ctx.beginPath();
@@ -256,18 +262,36 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
         drawBand(simData.sdUpper1, simData.sdLower1, colors.band1);
 
         // --- Iteration Paths ---
+        // All 1,000 runs feed the bands and probabilities; only a few are drawn so the bands and goal stay readable.
+        const PATHS_SHOWN = isMobileLocal ? 12 : 24;
         ctx.lineWidth = 1; ctx.strokeStyle = colors.path;
-        simData.iterations.slice(0, 100).forEach(path => {
+        simData.iterations.slice(0, PATHS_SHOWN).forEach(path => {
             ctx.beginPath(); ctx.moveTo(getX(0), getY(path[0]));
             for (let y = 1; y <= YEARS; y++) ctx.lineTo(getX(y), getY(path[y]));
             ctx.stroke();
         });
 
+        const strokeSeries = (series, color, width, dash = []) => {
+            ctx.setLineDash(dash);
+            ctx.lineWidth = width;
+            ctx.strokeStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(getX(0), getY(series[0]));
+            for (let y = 1; y <= YEARS; y++) ctx.lineTo(getX(y), getY(series[y]));
+            ctx.stroke();
+            ctx.setLineDash([]);
+        };
+        strokeSeries(simData.sdUpper2, isDark ? 'rgba(142, 148, 168, 0.35)' : 'rgba(81, 90, 121, 0.35)', 1);
+        strokeSeries(simData.sdUpper1, isDark ? 'rgba(211, 214, 221, 0.4)' : 'rgba(81, 90, 121, 0.45)', 1);
+        strokeSeries(simData.meanPath, colors.mean, 1.5);
+        strokeSeries(simData.sdLower2, colors.goal, 1.5, [2, 4]);
+        ctx.restore();
+
         // Helper to draw vertical milestone line
         const drawMilestoneLine = (x, label) => {
-            ctx.setLineDash([10, 5]);
-            ctx.lineWidth = 1;
-            ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.15)';
+            ctx.setLineDash([6, 4]);
+            ctx.lineWidth = 1.25;
+            ctx.strokeStyle = isDark ? 'rgba(245, 241, 235, 0.55)' : 'rgba(15, 31, 53, 0.35)';
             ctx.beginPath();
             ctx.moveTo(x, padding);
             ctx.lineTo(x, height - padding - 40);
@@ -276,8 +300,8 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
             ctx.save();
             ctx.translate(x - 5, padding + 10);
             ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = colors.muted;
-            ctx.font = '800 10px "Raleway"';
+            ctx.fillStyle = isDark ? '#F5F1EB' : colors.text;
+            ctx.font = `700 ${isMobileLocal ? 10 : 12}px "Raleway"`;
             ctx.textAlign = 'right';
             ctx.fillText(label, 0, 0);
             ctx.restore();
@@ -286,7 +310,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
 
         // Draw Pivot Line
         if (simData.yearsToPivot > 0 && simData.yearsToPivot < YEARS) {
-            drawMilestoneLine(getX(simData.yearsToPivot), `DEFENSIVE PIVOT (AGE ${pivotAge})`);
+            drawMilestoneLine(getX(simData.yearsToPivot), `PROTECTION PHASE (AGE ${pivotAge})`);
         }
 
         // Draw Retirement Line
@@ -321,7 +345,10 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
                 const metricColor = t.color || colors.text;
                 const offset = align === 'right' ? -15 : 15;
 
-                // Probability Label
+                // Probability Label (soft navy halo keeps it legible over the bands and lines)
+                ctx.save();
+                ctx.shadowColor = isDark ? 'rgba(11, 23, 48, 0.95)' : 'rgba(255, 255, 255, 0.95)';
+                ctx.shadowBlur = 6;
                 ctx.fillStyle = metricColor;
                 ctx.font = `800 ${labelFontSize}px "Raleway"`;
                 ctx.textAlign = align;
@@ -338,11 +365,12 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
                     notation: 'compact'
                 }).format(t.value);
                 ctx.fillText(formattedValue, xPos + offset, t.y + (isMobileLocal ? 14 : 18));
+                ctx.restore();
 
                 // Connector line
                 ctx.setLineDash([]);
                 ctx.strokeStyle = metricColor;
-                ctx.globalAlpha = isMobileLocal ? 0.1 : 0.3;
+                ctx.globalAlpha = isMobileLocal ? 0.25 : 0.6;
                 ctx.beginPath();
                 ctx.moveTo(xPos + (align === 'right' ? -12 : 12), getY(t.value));
                 ctx.lineTo(xPos, getY(t.value));
@@ -377,10 +405,10 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
         // --- Thresholds (Target Lines) ---
         simData.thresholds.forEach(t => {
             const y = getY(t.value);
-            ctx.setLineDash([5, 10]);
+            ctx.setLineDash([]);
             ctx.strokeStyle = colors.goal;
-            ctx.lineWidth = 1;
-            ctx.globalAlpha = 0.6;
+            ctx.lineWidth = 1.75;
+            ctx.globalAlpha = 1.0;
             ctx.beginPath();
             ctx.moveTo(padding, y);
             ctx.lineTo(width - padding, y);
@@ -388,22 +416,31 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
             ctx.globalAlpha = 1.0;
             ctx.setLineDash([]);
 
-            // Label on the left side of the chart
-            ctx.fillStyle = colors.goal;
-            ctx.font = '800 10px "Raleway"';
-            ctx.textAlign = 'left';
+            // Label on the left side of the chart, on a backing tag so it reads over the bands
             const labelText = t.label.toUpperCase();
-            const probText = t.probability !== undefined ? ` // ${t.probability}% PROBABILITY` : '';
-            ctx.fillText(`${labelText}${probText}`, padding + 15, y - 6);
-
+            const probText = t.probability !== undefined ? ` \u00B7 ${t.probability}% PROBABILITY` : '';
             const formattedVal = new Intl.NumberFormat('en-US', {
                 style: 'currency',
                 currency: 'USD',
                 maximumFractionDigits: 1,
                 notation: 'compact'
             }).format(t.value);
-            ctx.font = isMobileLocal ? '800 12px "Raleway"' : '800 14px "Raleway"';
-            ctx.fillText(formattedVal, padding + 15, y + 14);
+            const goalLabelFont = `800 ${isMobileLocal ? 10 : 12}px "Raleway"`;
+            const goalValueFont = isMobileLocal ? '800 13px "Raleway"' : '800 17px "Raleway"';
+            ctx.font = goalLabelFont;
+            const labelW = ctx.measureText(`${labelText}${probText}`).width;
+            ctx.font = goalValueFont;
+            const valueW = ctx.measureText(formattedVal).width;
+            ctx.fillStyle = isDark ? 'rgba(11, 23, 48, 0.88)' : 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.roundRect(padding + 6, y - (isMobileLocal ? 22 : 26), Math.max(labelW, valueW) + 18, isMobileLocal ? 42 : 50, 6);
+            ctx.fill();
+            ctx.fillStyle = colors.goal;
+            ctx.textAlign = 'left';
+            ctx.font = goalLabelFont;
+            ctx.fillText(`${labelText}${probText}`, padding + 15, y - (isMobileLocal ? 7 : 8));
+            ctx.font = goalValueFont;
+            ctx.fillText(formattedVal, padding + 15, y + (isMobileLocal ? 13 : 17));
         });
 
         // --- Time Horizon Label ---
@@ -411,7 +448,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
             ctx.textAlign = 'center';
             ctx.font = 'bold 12px "Raleway"';
             ctx.fillStyle = colors.muted;
-            const footerLabel = doesNotApply ? 'SAMPLE SIMULATION (REFERENCE ONLY)' : `ROADMAP TO RETIREMENT: ${YEARS} YEARS (TWO-REGIME PROBABILITY MODEL)`;
+            const footerLabel = doesNotApply ? 'SAMPLE SIMULATION (REFERENCE ONLY)' : `ROADMAP TO RETIREMENT: ${YEARS} YEARS (GROWTH PHASE, THEN PROTECTION PHASE)`;
             ctx.fillText(footerLabel, width / 2, height - padding / 2);
         }
     };
@@ -477,7 +514,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
                             <div className="d-flex align-items-center gap-4">
                                 <span className="d-flex align-items-center gap-2">
                                     <span className="opacity-50">50%:</span>
-                                    <span style={{ color: '#A1A1AA' }}>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 1 }).format(pivotMeanValue)}</span>
+                                    <span style={{ color: '#AEB3C4' }}>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 1 }).format(pivotMeanValue)}</span>
                                 </span>
                                 <span className="opacity-50">|</span>
                                 <span className="d-flex align-items-center gap-2">
@@ -496,7 +533,7 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
                             <div className="d-flex align-items-center gap-4">
                                 <span className="d-flex align-items-center gap-2">
                                     <span className="opacity-50">50%:</span>
-                                    <span style={{ color: '#A1A1AA' }}>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 1 }).format(simData.retirementMetrics.find(m => m.id === 'ret_mean')?.value || 0)}</span>
+                                    <span style={{ color: '#AEB3C4' }}>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 1 }).format(simData.retirementMetrics.find(m => m.id === 'ret_mean')?.value || 0)}</span>
                                 </span>
                                 <span className="opacity-50">|</span>
                                 <span className="d-flex align-items-center gap-2">
@@ -518,8 +555,16 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
                 style={{ background: '#0B1730' }}>
                 <canvas ref={canvasRef} style={{ display: 'block' }} />
             </div>
-            <div className="text-center mt-3 small text-white-30 font-monospace">
-                — PROBABILITY SIMULATION // {NUM_ITERATIONS} ITERATIONS // {YEARS}Y HORIZON —
+            <div className="mc-legend mt-3">
+                <span><i className="sw sw-band1" />Middle third of outcomes</span>
+                <span><i className="sw sw-band2" />90% of outcomes</span>
+                <span><i className="sw sw-line sw-mean" />Average path</span>
+                <span><i className="sw sw-line sw-floor" />68% of outcomes stay above</span>
+                <span><i className="sw sw-line sw-floor95" />95% of outcomes stay above</span>
+                <span><i className="sw sw-line sw-goal" />Your goal</span>
+            </div>
+            <div className="text-center mt-2 small text-white-30">
+                {NUM_ITERATIONS.toLocaleString('en-US')} simulated market paths &middot; {YEARS}-year horizon
             </div>
             <div className="text-center mt-2 mx-auto text-white-20 px-3" style={{ maxWidth: '800px', fontSize: '0.75rem', lineHeight: '1.6', letterSpacing: '0.5px' }}>
                 TECHNICAL DISCLOSURE: 1,000 iterations provide a probabilistic projection but carry inherent statistical risk and variance.
@@ -533,6 +578,18 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
                 .mc-chart-container {
                     height: 520px;
                 }
+                .mc-legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 0.6rem 2rem; font-family: 'Raleway', sans-serif; font-size: 0.8rem; color: #AEB3C4; }
+                @media (max-width: 575px) { .mc-legend { grid-template-columns: repeat(2, auto); gap: 0.6rem 1.2rem; font-size: 0.75rem; } }
+                /* the panel stays solid on hover so the chart never washes out while someone is reading it */
+                .mc-chart-container, .mc-chart-container:hover { background: #0B1730 !important; transform: none !important; }
+                .mc-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+                .mc-legend .sw { display: inline-block; width: 20px; height: 11px; border-radius: 2px; }
+                .mc-legend .sw-band1 { background: #4E5770; }
+                .mc-legend .sw-band2 { background: #2B3551; }
+                .mc-legend .sw-line { height: 0; border-radius: 0; border-top: 2px solid #AEB3C4; }
+                .mc-legend .sw-floor { border-top: 2px dashed #FFFFFF; }
+                .mc-legend .sw-floor95 { border-top: 2px dotted #F4C366; }
+                .mc-legend .sw-goal { border-top: 2px solid #F4C366; }
                 .bg-orange-soft { background: rgba(244, 195, 102,0.1); }
                 .border-omega-orange { border-color: rgba(244, 195, 102,0.3) !important; }
                 @media (min-width: 992px) {

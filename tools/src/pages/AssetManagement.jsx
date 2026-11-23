@@ -46,7 +46,7 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
         }}>
 
             {/* Hero Section */}
-            <section className="container py-5 mb-5">
+            <section className="container pt-5 pb-5">
                 <div className="row align-items-center g-5">
                     <div className="col-lg-8 order-2 order-lg-1" data-aos="zoom-in" data-aos-duration="1500">
                         <div className="visual-frame-dark p-0 w-100 d-flex justify-content-center">
@@ -95,13 +95,13 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
             </section>
 
             {/* Recovering from large losses */}
-            <section className="container-fluid py-5 mt-5 position-relative overflow-hidden" style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(142, 148, 168,0.03) 100%)' }}>
+            <section className="container-fluid pw-band position-relative overflow-hidden">
                 <div className="bg-glow-radial" style={{ opacity: 0.2 }}></div>
                 <div className="container position-relative" style={{ zIndex: 1 }}>
                     <div className="row g-5 align-items-center mb-5">
                         <div className="col-lg-12 text-start mb-4">
-                            <h2 className="display-2 fw-bold mb-4" data-aos="fade-right">Recovering from large losses <br /><span className="text-gradient-light-blue">is harder than most investors think.</span></h2>
-                            <hr className="border-white opacity-10 mb-5" />
+                            <h2 className="display-2 fw-bold mb-4" data-aos="fade-right">Recovering from large losses <br /><span className="text-gradient-light-blue">is harder than&nbsp;most investors&nbsp;think.</span></h2>
+                            <hr className="border-white opacity-25 mb-5" style={{ width: '100px' }} />
                             <p className="lead text-muted fs-4" style={{ maxWidth: '900px' }} data-aos="fade-up">
                                 Conventional wisdom says &ldquo;stay the course.&rdquo; Math says otherwise. Avoiding catastrophic losses is one of the most important factors in long-term compounding.
                             </p>
@@ -110,7 +110,7 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
                         <div className="col-lg-12" data-aos="fade-up">
                             <div className="glass-card p-5 rounded-5 border-blue-glow shadow-lg mb-5" style={{ background: 'rgba(142, 148, 168, 0.05)' }}>
                                 <div className="mb-4">
-                                    <h4 className="fw-bold text-gradient-light-blue mb-3">The Asymmetry of Risk</h4>
+                                    <h4 className="fw-bold mb-3"><span className="text-gradient-light-blue">The Asymmetry of Risk</span></h4>
                                     <p className="fs-5 text-white-50">A <strong>50% loss</strong> requires a <strong>100% gain</strong> just to break even. That is why we pay attention to downside risk, not just upside potential.</p>
                                 </div>
 
@@ -135,6 +135,9 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
                                             <div className="rounded-1" style={{ width: '15px', height: '15px', background: 'var(--primary-light-gradient)' }}></div>
                                             <span className="small text-muted">Required Gain</span>
                                         </div>
+                                    </div>
+                                    <div className="text-muted small opacity-50 mt-4 pt-3 border-top border-white border-opacity-10">
+                                        <strong>Source:</strong> Arithmetic of percentage changes: the gain needed to recover = loss &divide; (1 &minus; loss). Illustrative only; not the results of any investment.
                                     </div>
                                 </div>
                             </div>
@@ -161,9 +164,9 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
             </section>
 
             {/* The Gravity of Recessions */}
-            <section className="container-fluid py-5 position-relative overflow-hidden" style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(15, 31, 53, 0.4) 100%)' }}>
+            <section className="container-fluid pw-section position-relative overflow-hidden">
                 <div className="bg-glow-radial" style={{ opacity: 0.3 }}></div>
-                <div className="container text-center py-5 position-relative" style={{ zIndex: 1 }}>
+                <div className="container text-center position-relative" style={{ zIndex: 1 }}>
                     <h2 className="display-3 fw-bold mb-4" data-aos="fade-up">Recessions and Market Losses.</h2>
                     <hr className="mx-auto border-white opacity-10 mb-4" style={{ width: '100px' }} />
                     <p className="lead text-white-50 fs-4 mx-auto mb-5" style={{ maxWidth: '1000px' }} data-aos="fade-up" data-aos-delay="100">
@@ -242,47 +245,46 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                    <div className="row justify-content-center text-start mt-5">
+                        <div className="col-12" data-aos="zoom-in">
+                            <div className="p-5 rounded-5 shadow-2xl border-orange-glow d-flex flex-column" style={{ background: 'rgba(15, 31, 53, 0.4)', minHeight: '450px' }}>
+                                <div className="row g-5 align-items-center">
+                                    <div className="col-lg-7">
+                                        <div className="d-flex align-items-center gap-3 mb-4">
+                                            <span className="material-icons text-gradient-orange" style={{ fontSize: '3rem' }}>analytics</span>
+                                            <h3 className="display-5 fw-bold mb-0">The Great Depression, <span className="text-gradient-orange">by the Numbers.</span></h3>
+                                        </div>
+                                        <p className="lead text-white-50 mb-5 fs-4">Investors who held stocks through the Great Depression would have needed a <strong>624% gain</strong> just to recover their losses &mdash; a recovery that took 25 years.</p>
 
-            {/* The Magnitude of The Depression - Standalone Cinematic Section */}
-            <section className="container py-5 my-5">
-                <div className="row justify-content-center">
-                    <div className="col-lg-10" data-aos="zoom-in">
-                        <div className="p-5 rounded-5 shadow-2xl border-orange-glow d-flex flex-column" style={{ background: 'rgba(15, 31, 53, 0.4)', minHeight: '450px' }}>
-                            <div className="row g-5 align-items-center">
-                                <div className="col-lg-7">
-                                    <div className="d-flex align-items-center gap-3 mb-4">
-                                        <span className="material-icons text-gradient-orange" style={{ fontSize: '3rem' }}>analytics</span>
-                                        <h3 className="display-5 fw-bold mb-0">The Great Depression, <span className="text-gradient-orange">by the Numbers.</span></h3>
+                                        <div className="row g-4 mt-4">
+                                            <div className="col-md-4">
+                                                <div className="small text-muted text-uppercase fw-bold mb-1" style={{ fontSize: '0.75rem', letterSpacing: '1px' }}>Peak Loss</div>
+                                                <div className="fs-3 fw-bold text-danger">-86.19%</div>
+                                            </div>
+                                            <div className="col-md-4">
+                                                <div className="small text-muted text-uppercase fw-bold mb-1" style={{ fontSize: '0.75rem', letterSpacing: '1px' }}>Recovery Time</div>
+                                                <div className="fs-3 fw-bold text-white">25 Years</div>
+                                                <div className="text-muted tiny">5,571 Market Days</div>
+                                            </div>
+                                            <div className="col-md-4">
+                                                <div className="small text-muted text-uppercase fw-bold mb-1" style={{ fontSize: '0.75rem', letterSpacing: '1px' }}>Full Cycle</div>
+                                                <div className="fs-3 fw-bold text-white">1929&ndash;1954</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <p className="lead text-white-50 mb-5 fs-4">Investors who held stocks through the Great Depression would have needed a <strong>624% gain</strong> just to recover their losses &mdash; a recovery that took 25 years.</p>
 
-                                    <div className="row g-4 mt-4">
-                                        <div className="col-md-4">
-                                            <div className="small text-muted text-uppercase fw-bold mb-1" style={{ fontSize: '0.75rem', letterSpacing: '1px' }}>Peak Loss</div>
-                                            <div className="display-6 fw-bold text-danger">-86.19%</div>
+                                    <div className="col-lg-5">
+                                        <div className="p-4 rounded-5 text-center d-flex flex-column justify-content-center h-100 shadow-lg mb-4" style={{ background: 'rgba(0,0,0,0.5)', border: '1px solid rgba(244, 195, 102, 0.3)' }}>
+                                            <div className="small fw-bold text-uppercase text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '3px' }}>Gain Needed to Break Even</div>
+                                            <div className="display-4 fw-bold text-gradient-orange mb-2">+624.11%</div>
+                                            <div className="fw-bold text-white-50" style={{ letterSpacing: '1px' }}>FROM THE 1932 LOW</div>
                                         </div>
-                                        <div className="col-md-4">
-                                            <div className="small text-muted text-uppercase fw-bold mb-1" style={{ fontSize: '0.75rem', letterSpacing: '1px' }}>Recovery Time</div>
-                                            <div className="display-6 fw-bold text-white">25 Years</div>
-                                            <div className="text-muted tiny">5,571 Market Days</div>
-                                        </div>
-                                        <div className="col-md-4">
-                                            <div className="small text-muted text-uppercase fw-bold mb-1" style={{ fontSize: '0.75rem', letterSpacing: '1px' }}>Full Cycle</div>
-                                            <div className="display-6 fw-bold text-white">1929 — 1954</div>
-                                        </div>
+
+
                                     </div>
                                 </div>
-
-                                <div className="col-lg-5">
-                                    <div className="p-5 rounded-5 text-center d-flex flex-column justify-content-center h-100 shadow-lg mb-4" style={{ background: 'rgba(0,0,0,0.5)', border: '1px solid rgba(244, 195, 102, 0.3)' }}>
-                                        <div className="small fw-bold text-uppercase text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '3px' }}>Gain Needed to Break Even</div>
-                                        <div className="display-4 fw-bold text-gradient-orange mb-2">+624.11%</div>
-                                        <div className="fw-bold text-white-50" style={{ letterSpacing: '1px' }}>FROM THE 1932 LOW</div>
-                                    </div>
-
-
+                                <div className="text-muted small opacity-50 mt-4 pt-3 border-top border-white border-opacity-10">
+                                    <strong>Source:</strong> S&amp;P 500 Index daily closing prices, from the September 1929 peak to the 1932 low and the September 1954 recovery. Past performance is not a guarantee of future results.
                                 </div>
                             </div>
                         </div>
@@ -291,10 +293,11 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
             </section>
 
 
+
             {/* Navigating the Cycle methodology section */}
-            <section className="container-fluid py-5 position-relative overflow-hidden">
+            <section className="container-fluid pw-band position-relative overflow-hidden">
                 <div className="bg-glow-radial" style={{ opacity: 0.15 }}></div>
-                <div className="container text-center py-5 position-relative" style={{ zIndex: 1 }}>
+                <div className="container text-center position-relative" style={{ zIndex: 1 }}>
                     <div className="nav-label text-gradient-orange mb-3" style={{ letterSpacing: '3px' }}>OUR METHODOLOGY</div>
                     <h2 className="display-2 fw-bold mb-5" data-aos="fade-up">Navigating the Cycle.</h2>
                     <hr className="mx-auto border-white opacity-10 mb-5" style={{ width: '100px' }} />
@@ -341,8 +344,8 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
             </section>
 
             {/* Cinematic Intertwined Logic Visualization */}
-            <section className="container-fluid py-5 overflow-hidden" style={{ background: 'rgba(0,0,0,0.1)' }}>
-                <div className="container-fluid text-center py-5 position-relative" style={{ zIndex: 1 }}>
+            <section className="container-fluid pw-section overflow-hidden">
+                <div className="container-fluid text-center position-relative" style={{ zIndex: 1 }}>
                     <div className="nav-label text-gradient-orange mb-3" style={{ letterSpacing: '3px' }}>FOUNDATIONAL LOGIC</div>
                     <h2 className="display-2 fw-bold mb-5" data-aos="fade-up">The Intertwined Feedback Loop.</h2>
                     <hr className="mx-auto border-white opacity-10 mb-5" style={{ width: '100px' }} />
@@ -352,7 +355,7 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
                     </p>
 
                 </div>
-                <div className="container-fluid px-lg-5 pb-5">
+                <div className="container-fluid px-lg-5">
                     {/* Visual Row: Expansion & Inflection Stages */}
                     <div className="row justify-content-center mb-5" data-aos="zoom-in">
                         <div className="col-lg-12">
@@ -420,7 +423,7 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
                     </div>
 
                     {/* CONVERSION BRIDGE 2: The Logic Breakdown */}
-                    <div className="row justify-content-center my-5" data-aos="fade-up">
+                    <div className="row justify-content-center mt-5" data-aos="fade-up">
                         <div className="col-lg-10">
                             <div className="glass-vibrant p-5 rounded-5 border-blue-glow shadow-lg text-center" style={{ background: 'rgba(142, 148, 168, 0.05)' }}>
                                 <h2 className="display-6 fw-bold text-white mb-3">Does your current portfolio account for these loops?</h2>
@@ -439,7 +442,12 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
                         </div>
                     </div>
 
-                    {/* Execution Strategy Components */}
+                </div>
+            </section>
+
+            {/* Execution Strategy Components */}
+            <section className="container-fluid pw-band overflow-hidden">
+                <div className="container-fluid px-lg-5">
                     <div className="row mb-5">
                         <div className="col-12" data-aos="fade-up">
                             <ExecutionRealityCard theme={theme} />
@@ -454,7 +462,7 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
                     </div>
 
                     {/* CONVERSION BRIDGE 3: Tactical Inquiry - NOW INTEGRATED AUDIT SCORE */}
-                    <div className="row justify-content-center mb-5" data-aos="fade-up">
+                    <div className="row justify-content-center" data-aos="fade-up">
                         <div className="col-lg-8 text-center">
 
                             <p className="text-muted mb-4 opacity-50">Want to know where the Clock reads today? Ask Eric.</p>
@@ -467,8 +475,8 @@ const AssetManagement = ({ theme, userProfile, onOpenScheduling, onOpenAuth, onO
             </section>
 
             {/* Final CTA Section: Data Reduced to Decision */}
-            <section className="container-fluid py-5">
-                <div className="row justify-content-center py-5">
+            <section className="container-fluid pw-section">
+                <div className="row justify-content-center">
                     <div className="col-lg-10">
                         <TrustSignals />
                         <div className="glass-card p-5 rounded-5 border-orange-glow shadow-lg text-center position-relative overflow-hidden mt-5"

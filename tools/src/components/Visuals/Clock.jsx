@@ -42,8 +42,9 @@ const Clock = ({ theme }) => {
         // Sectors
         const sectorAngle = (Math.PI * 2) / 6;
         const startOff = -Math.PI / 2;
-        const outerR = r * 0.95;
-        const innerR = r * 0.82;
+        // Band sits inside the tick ring (hour ticks reach 0.90r) so the stage labels never touch the ticks.
+        const outerR = r * 0.87;
+        const innerR = r * 0.74;
         const textR = (outerR + innerR) / 2;
 
         const drawTextAlongArc = (text, radius, startAngle, sectorSize) => {

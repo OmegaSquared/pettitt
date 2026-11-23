@@ -225,16 +225,18 @@ const SixStagesCanvas = ({ theme }) => {
             }
 
             ctx.textAlign = 'center';
-            ctx.font = `700 ${h ? '18px' : '15px'} "Raleway", sans-serif`;
+            ctx.font = isMobile ? `700 ${h ? '10px' : '9px'} "Raleway", sans-serif` : `700 ${h ? '18px' : '15px'} "Raleway", sans-serif`;
             ctx.fillStyle = h ? colors.text : colors.muted;
 
             const labelY = height - 20;
-            const labelLines = stage.label.split(' ');
+            const shortLabels = ['Recovery', 'Early Exp', 'Mid Exp', 'Late Exp', 'Imminent', 'Recession'];
+            const labelLines = (isMobile ? shortLabels[i] : stage.label).split(' ');
+            const lineGap = isMobile ? 11 : 18;
             if (labelLines.length > 1) {
-                ctx.fillText(labelLines[0], sx + stageWidth / 2, labelY - 18);
+                ctx.fillText(labelLines[0], sx + stageWidth / 2, labelY - lineGap);
                 ctx.fillText(labelLines[1], sx + stageWidth / 2, labelY);
             } else {
-                ctx.fillText(stage.label, sx + stageWidth / 2, labelY - 10);
+                ctx.fillText(labelLines[0], sx + stageWidth / 2, labelY - lineGap / 2);
             }
         });
 
@@ -251,7 +253,13 @@ const SixStagesCanvas = ({ theme }) => {
         ctx.textAlign = 'center';
         ctx.font = 'italic 400 12px "Raleway", sans-serif';
         ctx.fillStyle = colors.muted;
-        ctx.fillText("* Allocations are illustrative of strategy philosophy and not actual portfolio holdings.", width / 2, height - 70);
+        if (isMobile) {
+            ctx.font = 'italic 400 11px "Raleway", sans-serif';
+            ctx.fillText("* Allocations are illustrative of strategy philosophy", width / 2, height - 84);
+            ctx.fillText("and not actual portfolio holdings.", width / 2, height - 70);
+        } else {
+            ctx.fillText("* Allocations are illustrative of strategy philosophy and not actual portfolio holdings.", width / 2, height - 70);
+        }
     };
 
     const handleMouseMove = (e) => {

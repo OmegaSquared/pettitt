@@ -113,7 +113,7 @@ const ControlCenter = ({
                     </div>
                     <input
                         type="range"
-                        min="100000"
+                        min="250000"
                         max="50000000"
                         step="250000"
                         value={inputs.target || 2500000}

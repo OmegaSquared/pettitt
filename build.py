@@ -329,20 +329,18 @@ def home():
 
 <section class="section">
   <div class="container">
-    <div class="fid-head reveal">
-      <div class="eyebrow">The Fiduciary Standard</div>
-      <h2>A Fiduciary Approach. A Personal Relationship.</h2>
-      <div class="rule left"></div>
-    </div>
-    <div class="split fid-split">
-      <div class="reveal">
+    <div class="fid-grid">
+      <div class="eyebrow fid-eyebrow reveal">The Fiduciary Standard</div>
+      <div class="fid-copy reveal">
+        <h2>A Fiduciary Approach. A&nbsp;Personal Relationship.</h2>
+        <div class="rule left"></div>
         <p class="lead">Eric believes financial planning should be built on integrity, transparency, and a genuine understanding of each client&rsquo;s circumstances.</p>
         <p>PETTITT WEALTH is intentional about the client relationships it takes on so Eric can dedicate meaningful time and attention to the people he serves.</p>
         <p>That means asking questions, explaining recommendations, and taking the time to understand what matters to you.</p>
         <p>You&rsquo;re not just an account number. You&rsquo;re a person with goals, responsibilities, and plans for the future.</p>
         <a class="btn btn-outline" href="about.html#eric">Meet Eric</a>
       </div>
-      <div class="reveal">
+      <div class="fid-card reveal">
         <div class="card card-gold verify-card">
           <div class="eyebrow">Verify on BrokerCheck</div>
           <a class="verify-badge" href="{SITE['brokercheck']}" target="_blank" rel="noopener noreferrer"><img src="assets/img/finra_brokercheck.png" alt="FINRA BrokerCheck" width="180" height="67"></a>

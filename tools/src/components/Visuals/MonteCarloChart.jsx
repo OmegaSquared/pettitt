@@ -419,10 +419,11 @@ const MonteCarloChart = ({ theme, diagnosticInputs, selectedGoals = {}, goalFund
             // Label on the left side of the chart, on a backing tag so it reads over the bands
             const labelText = t.label.toUpperCase();
             const probText = t.probability !== undefined ? ` \u00B7 ${t.probability}% PROBABILITY` : '';
+            // two decimals so the goal reads exactly as set on the slider ($2.75M, not $2.8M)
             const formattedVal = new Intl.NumberFormat('en-US', {
                 style: 'currency',
                 currency: 'USD',
-                maximumFractionDigits: 1,
+                maximumFractionDigits: 2,
                 notation: 'compact'
             }).format(t.value);
             const goalLabelFont = `800 ${isMobileLocal ? 10 : 12}px "Raleway"`;
